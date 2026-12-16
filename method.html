@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposed two-stage detection method | GPR cavity detection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a href="index.html">GPR Cavity Detection</a><span>Pusan National University · Master's Thesis</span></div>
+<nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="method.html" aria-current="page">Method</a><a href="dataset.html">Dataset</a><a href="results.html">Results</a><a href="resources.html">Research resources</a><a href="references.html">References</a></nav>
+</div></header>
+<main id="content">
+<div class="eyebrow">Method</div>
+<h1>Proposed two-stage detection method</h1>
+
+<p class="sub">The proposed system analyzes numerical GPR signals and progressively narrows the search from generic reflection targets to cavity-suspected windows.</p>
+<h2>Data representation and signal processing</h2>
+<p>Multichannel GPR measurements form a three-dimensional array whose axes represent survey position, receiver channel, and reflection time. Each receiver channel is represented as a B-scan.</p>
+<div class="math">X ∈ ℝ<sup>L × C × T</sup> &nbsp; · &nbsp; L: survey position &nbsp; C: receiver channel &nbsp; T: reflection-time sample</div>
+<ol class="steps">
+<li><strong>Signal correction</strong><p>DC-offset removal, time-zero correction, receiver-channel position alignment, time-gating, background removal, and amplitude normalization.</p></li>
+<li><strong>Window construction</strong><p>Approximately 4 m windows; validation and test windows overlap by approximately 50% using a 2 m stride.</p></li>
+<li><strong>Directional differences</strong><p>Combine the original B-scan with amplitude differences along the survey direction and reflection-time axis.</p></li>
+<li><strong>Feature extraction</strong><p>A shared residual CNN learns local reflection patterns. Reflection-time attention and receiver-channel attention fuse the relevant features.</p></li>
+</ol>
+<h2>Model pipeline</h2>
+<div class="flow" aria-label="Conceptual model pipeline">
+<div class="flow-item"><strong>3D GPR window</strong>Original signal + survey-direction difference + reflection-time difference</div><div class="arrow" aria-hidden="true">↓</div>
+<div class="flow-item"><strong>Stage 1 · Subsurface target screening</strong>CNN → attention → BiLSTM → multi-head self-attention → pooling → binary head</div><div class="arrow" aria-hidden="true">↓</div>
+<div class="flow-item"><strong>Candidate windows</strong>Only windows passing the Stage 1 threshold continue</div><div class="arrow" aria-hidden="true">↓</div>
+<div class="flow-item"><strong>Stage 2 · Cavity classification</strong>Independently trained encoder → 6-class head + binary cavity head</div><div class="arrow" aria-hidden="true">↓</div>
+<div class="flow-item"><strong>Final cavity-suspected windows</strong>Both classification heads must satisfy their respective thresholds</div>
+</div>
+<p class="note">Conceptual pipeline redrawn from the thesis text; it is not a field GPR image.</p>
+<h2>Sequential feature learning</h2>
+<p>BiLSTM represents preceding and following survey positions. Multi-head self-attention models relationships across positions within the window. Multi-scale attentive statistics pooling combines global and local window-level features into a 128-dimensional representation.</p>
+<h2>Two-stage decisions</h2>
+<div class="grid"><div class="panel"><h3>Stage 1</h3><p>Binary screening distinguishes five labeled target types from background. The validation threshold prioritizes physical-cavity recall while limiting background passage.</p></div><div class="panel"><h3>Stage 2</h3><p>A six-class head predicts structure type, and a binary head predicts cavity probability. The independently learned parameters and joint decision criterion support the cavity-specific task.</p></div></div>
+<p>Both stages use validation data for threshold selection. Stage 1 misses cannot be recovered by Stage 2.</p>
+
+<div class="page-end"><a href="motivation.html">← Motivation</a><a href="dataset.html">Dataset →</a></div>
+</main>
+<footer>Seoyun Jung · Master's thesis · Pusan National University · 2027</footer>
+</body>
+</html>

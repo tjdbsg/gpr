@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Results and performance | GPR cavity detection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a href="index.html">GPR Cavity Detection</a><span>Pusan National University · Master's Thesis</span></div>
+<nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="method.html">Method</a><a href="dataset.html">Dataset</a><a href="results.html" aria-current="page">Results</a><a href="resources.html">Research resources</a><a href="references.html">References</a></nav>
+</div></header>
+<main id="content">
+<div class="eyebrow">Results</div>
+<h1>Results and performance</h1>
+
+<p class="sub">Final evaluation on 36 test survey files covering 67.363 km and containing 41 labeled physical cavities.</p>
+<div class="stats"><div class="stat"><b>78.05%</b><span>Final physical-cavity recall</span></div><div class="stat"><b>26.53%</b><span>Background FPR (window)</span></div><div class="stat"><b>27.32%</b><span>Non-cavity target FPR (window)</span></div></div>
+<h2>Physical-cavity detection by stage</h2>
+<div class="metric-chart" role="img" aria-label="Stage 1: 37 of 41 or 90.24 percent. Final stage: 32 of 41 or 78.05 percent.">
+<div class="bar-label"><span>Stage 1: target screening</span><strong>37 / 41 · 90.24%</strong></div><div class="track"><div class="bar" style="width:90.24%"></div></div>
+<div class="bar-label"><span>Stage 2: final cavity classification</span><strong>32 / 41 · 78.05%</strong></div><div class="track"><div class="bar stage2" style="width:78.05%"></div></div>
+<p class="note">Object-level recall; the full bar represents all 41 physical cavities. Four cavities were missed during screening, and five of the 37 retained cavities were not identified in final classification.</p></div>
+<h2>Effect of directional differences</h2>
+<p>B-scan input comparison for final cavity classification, with the Stage 1 screening model and threshold held fixed:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Input</th><th scope="col">Cavity recall (object)</th><th scope="col">Background FPR (window)</th><th scope="col">Non-cavity FPR (window)</th></tr></thead><tbody><tr><td>Original signal only</td><td>75.61%</td><td>33.54%</td><td>43.73%</td></tr><tr><td>Original + survey-direction difference</td><td>78.05%</td><td>39.31%</td><td>51.47%</td></tr><tr><td>Original + reflection-time difference</td><td>73.17%</td><td>31.89%</td><td>38.22%</td></tr><tr class="highlight"><td>Original + both differences (proposed)</td><td>78.05%</td><td>26.53%</td><td>27.32%</td></tr></tbody></table></div>
+<p>Using both differences improved final recall by 2.44 percentage points and reduced background and non-cavity false-positive rates by 7.01 and 16.41 percentage points, respectively, relative to the original signal alone.</p>
+<h2>Effect of sequence modeling</h2>
+<p>Adding BiLSTM increased Stage 1 cavity recall from 73.17% to 90.24%, with an increase in background passage. At Stage 2, recall increased from 70.73% to 78.05%. Adding multi-head self-attention to the Stage 2 BiLSTM preserved recall and lowered the two window-level false-positive rates by 2.53 and 3.16 percentage points, respectively. At Stage 1, the added self-attention did not improve recall.</p>
+<h2>Single-stage vs. two-stage comparison</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Model</th><th scope="col">Cavity recall</th><th scope="col">Background FPR</th><th scope="col">Non-cavity FPR</th></tr></thead><tbody><tr><td>Single-stage</td><td>78.05%</td><td>29.06%</td><td>27.08%</td></tr><tr class="highlight"><td>Two-stage</td><td>78.05%</td><td>18.15%</td><td>18.17%</td></tr></tbody></table></div>
+<div class="callout"><strong>Important:</strong> These values are a matched-recall comparison obtained by varying classification thresholds on the test set. They are not the final fixed-threshold test performance reported above.</div>
+<h2>Limitations and future work</h2>
+<p>Performance varies across survey areas. The final model misses nine labeled cavities and still identifies many background and other target windows incorrectly. Some background windows may contain unmarked structures, and the number of test cavities is limited. More representative and reliably labeled survey data are required to improve generalization. Future research will focus on reducing false positives and enabling real-time analysis.</p>
+
+<div class="page-end"><a href="dataset.html">← Dataset</a><a href="resources.html">Research resources →</a></div>
+</main>
+<footer>Seoyun Jung · Master's thesis · Pusan National University · 2027</footer>
+</body>
+</html>

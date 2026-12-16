@@ -1,83 +1,36 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>객체 반사 신호 생성을 활용한 GPR 시계열 기반 도로 하부 공동 탐지</title>
-
-<style>
-  body {
-    font-family: Arial, "Noto Sans KR", sans-serif;
-    max-width: 1000px;      /* 800px → 1000px */
-    margin: 50px auto; 
-    padding: 0 20px;
-    line-height: 1.7;
-    color: #222;
-  }
-
-  h1 {
-    font-size: 30px;
-    margin-bottom: 8px;
-  }
-
-  h2 {
-    margin-top: 45px;
-    margin-bottom: 12px;
-    font-size: 22px;
-  }
-
-  p {
-    margin-top: 8px;
-    margin-bottom: 12px;
-  }
-
-  .button {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 8px 15px;
-    border: 1px solid #222;
-    border-radius: 5px;
-    text-decoration: none;
-    color: #222;
-  }
-
-  .button:hover {
-    background: #222;
-    color: white;
-  }
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Two-Stage Road Subsurface Cavity Detection Model Based on Spatiotemporal Feature Learning of 3D GPR Data | GPR cavity detection</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+<header><div class="wrap">
+<div class="brand"><a href="index.html">GPR Cavity Detection</a><span>Pusan National University · Master's Thesis</span></div>
+<nav aria-label="Main navigation"><a href="index.html" aria-current="page">Overview</a><a href="motivation.html">Motivation</a><a href="method.html">Method</a><a href="dataset.html">Dataset</a><a href="results.html">Results</a><a href="resources.html">Research resources</a><a href="references.html">References</a></nav>
+</div></header>
+<main id="content">
+<div class="eyebrow">Overview</div>
+<h1>A Two-Stage Road Subsurface Cavity Detection Model Based on Spatiotemporal Feature Learning of 3D GPR Data</h1>
 
-  <h1>객체 반사 신호 생성을 활용한 GPR 시계열 기반 도로 하부 공동 탐지</h1>
+<p lang="ko" class="sub">3차원 GPR 데이터의 시공간 특징 학습을 활용한 2단계 도로 하부 공동 탐지 모델</p>
+<div class="author"><p><strong>Author:</strong> Seoyun Jung</p><p><strong>Advisor:</strong> Prof. Joonho Kwon</p><p>Pusan National University · Master's thesis · February 2027</p></div>
+<p class="sub">A learning-based approach to identifying road subsurface cavities from continuous multichannel ground-penetrating radar (GPR) signals.</p>
+<div class="stats">
+<div class="stat"><b>506.3 km</b><span>Total road survey distance</span></div>
+<div class="stat"><b>90.24%</b><span>Stage 1 cavity recall (37 / 41)</span></div>
+<div class="stat"><b>78.05%</b><span>Final cavity recall (32 / 41)</span></div></div>
+<h2>Abstract</h2>
+<p>Subsurface cavities can lead to ground subsidence and sinkholes. GPR enables non-destructive subsurface inspection, but real survey signals contain complex background reflections and patterns from other buried structures. Automated cavity identification therefore requires more than a local reflection pattern alone.</p>
+<p>This thesis presents a two-stage model that jointly learns directional signal variations and relationships between successive road-survey positions. Original B-scan signals and amplitude differences along the survey and reflection-time axes are used as numerical inputs. A shared residual CNN, attention modules, a bidirectional LSTM, and multi-head self-attention learn local and sequential features. The first stage identifies windows likely to contain targets; the second stage distinguishes cavities from other structures and background using multiclass and binary classifiers.</p>
+<p>On the designated test set of actual road surveys, 37 of 41 physical cavities were retained by Stage 1 and 32 were detected after final classification. Comparative experiments evaluate input signals, sequence modeling, and the two-stage architecture. The results indicate the usefulness of learning continuous reflection patterns, while also showing that false-positive reduction and generalization require further work.</p>
+<p class="note"><strong>Keywords:</strong> Ground-Penetrating Radar (GPR); Road Subsurface Cavity Detection; Multichannel Signal Processing; Sequence Modeling.</p>
+<p><a class="action" href="method.html">Explore the proposed model</a> &nbsp; <a href="resources.html">Thesis and research resources</a></p>
 
-  <a href="thesis.pdf" class="button" target="_blank">
-    논문 보기
-  </a>
-
-
-  <h2>연구 동기</h2>
-
-  <p>
-    도로 하부 공동은 지반침하와 같은 도로 안전 문제로 이어질 수 있어
-    사전에 탐지하는 것이 중요하다.
-    지표투과레이더(GPR)는 도로 하부 상태를 비파괴적으로 조사할 수 있지만,
-    실제 도로 환경에 따라 배경 신호 특성이 달라지고 공동 데이터가 부족하여
-    안정적인 탐지가 어렵다.
-  </p>
-
-
-  <h2>연구 내용</h2>
-
-  <p>
-    본 연구에서는 도로 진행방향으로 연속 취득된 GPR 데이터를 시계열로 구성하여
-    인접 신호 간의 관계를 학습한다.
-    또한 실제 도로의 배경 신호에 생성한 객체 신호를 합성하는 데이터 증강을 통해
-    부족한 공동 데이터를 보완하고, 반복적으로 잘못 분류되는 배경 신호와
-    지하 구조물을 우선적으로 재학습하여 공동 오탐을 줄이는 방법을 제안한다.
-  </p>
-
+<div class="page-end"><span></span><a href="motivation.html">Motivation →</a></div>
+</main>
+<footer>Seoyun Jung · Master's thesis · Pusan National University · 2027</footer>
 </body>
 </html>
