@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>References and related websites | GPR cavity detection</title>
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Display references in numbered IEEE-style brackets. */
+  .refs { list-style: none; counter-reset: reference; padding-left: 0; }
+  .refs li { counter-increment: reference; position: relative; padding-left: 2.55em; overflow-wrap: anywhere; }
+  .refs li::before { content: "[" counter(reference) "]"; position: absolute; left: 0; font-variant-numeric: tabular-nums; }
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -16,8 +22,22 @@
 <h1>References and related websites</h1>
 
 <h2>References</h2>
-<p class="note">Literature listed in the supplied thesis manuscript.</p>
-<ol class="refs"><li>Lim, D. H., and Eom, J. K. (2026). Comparative evaluation of risk assessment systems and geomechanical thresholds for road subsurface cavities, focusing on Busan cases (in Korean). The Journal of Engineering Geology, 36(2), 313–332.</li><li>Peng, C., Yang, B., Li, M., Zhang, G., Sun, H., &amp; Jiang, Z. (2026). Deep learning-based cross-verification for road subsurface distress detection driven by field data of 3D ground-penetrating radar. Applied Sciences, 16(16), 7912.</li><li>Tokmaktsi, E., Diamanti, N., Vargemezis, G., Giannopoulos, A., &amp; Annan, A. P. (2024). Studying GPR’s direct and reflected waves. Near Surface Geophysics, 22(2), 161–174.</li><li>Rhee, J. Y., Park, K. T., Cho, J. W., &amp; Lee, S. Y. (2021). A study of the application and the limitations of GPR investigation on underground survey of the Korean expressways. Remote Sensing, 13(9), 1805.</li><li>Chai, Z., Wang, Z., Xu, Z., Feng, Z., &amp; Zhao, Y. (2025). An automated method for identifying voids and severe loosening in GPR images. Journal of Imaging, 11(8), 255.</li><li>Tong, Z., Zhang, Y., &amp; Ma, T. (2025). Evidential transformer for buried object detection in ground penetrating radar signals and interval-based bounding box. Computer-Aided Civil and Infrastructure Engineering, 40(15), 2152–2169.</li><li>Zeng, H., Du, Y., Wang, J.-F., &amp; Li, F. (2026). Automated void detection in rebar-affected tunnel areas based on spatiotemporal features of GPR signals. Automation in Construction, 190, 107139.</li><li>Bai, X., et al. (2022). Recognition for underground voids in C-scans based on LSTM using ground penetrating radar. IEEE IGARSS, 3520–3523.</li><li>Bianchini Ciampoli, L., Tosti, F., Economou, N., &amp; Benedetto, F. (2019). Signal processing of GPR data for road surveys. Geosciences, 9(2), 96.</li><li>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016). Deep residual learning for image recognition. IEEE CVPR, 770–778.</li><li>Okabe, K., Koshinaka, T., &amp; Shinoda, K. (2018). Attentive statistics pooling for deep speaker embedding. Interspeech, 2252–2256.</li><li>Graves, A., &amp; Schmidhuber, J. (2005). Framewise phoneme classification with bidirectional LSTM and other neural network architectures. Neural Networks, 18(5–6), 602–610.</li><li>Vaswani, A., et al. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30.</li><li>Kwak, R. (2026, May 14). Report on sinkholes in South Korea during the preceding five years (in Korean). Chosun Ilbo. <a href="https://www.chosun.com/QTNLTFQ2KJAVTAGPJELLXZQEAU/">Article</a>.</li></ol>
+<ol class="refs">
+  <li lang="ko">곽래건, “싱크홀 5년간 1118건... 25평 아파트 158채 넓이 꺼졌다”, 조선일보, 2026. 5. 14. <a href="https://www.chosun.com/QTNLTFQ2KJAVTAGPJELLXZQEAU/">https://www.chosun.com/QTNLTFQ2KJAVTAGPJELLXZQEAU/</a></li>
+  <li lang="ko">임도형, 엄정기, “도로 하부 공동의 위험도 평가체계 비교 및 지반역학적 임계값 검증: 부산지역 공동 사례를 중심으로”, 지질공학, 제36권, 제2호, pp. 313–332, 2026.</li>
+  <li>C. Peng, B. Yang, M. Li, G. Zhang, H. Sun, and Z. Jiang, “Deep learning-based cross-verification for road subsurface distress detection driven by field data of 3D ground-penetrating radar,” <i>Applied Sciences</i>, vol. 16, no. 16, Art. no. 7912, 2026.</li>
+  <li>E. Tokmaktsi, N. Diamanti, G. Vargemezis, A. Giannopoulos, and A. P. Annan, “Studying GPR’s direct and reflected waves,” <i>Near Surface Geophysics</i>, vol. 22, no. 2, pp. 161–174, 2024.</li>
+  <li>J. Y. Rhee, K. T. Park, J. W. Cho, and S. Y. Lee, “A study of the application and the limitations of GPR investigation on underground survey of the Korean expressways,” <i>Remote Sensing</i>, vol. 13, no. 9, Art. no. 1805, 2021.</li>
+  <li>Z. Chai, Z. Wang, Z. Xu, Z. Feng, and Y. Zhao, “An automated method for identifying voids and severe loosening in GPR images,” <i>Journal of Imaging</i>, vol. 11, no. 8, Art. no. 255, 2025.</li>
+  <li>Z. Tong, Y. Zhang, and T. Ma, “Evidential transformer for buried object detection in ground penetrating radar signals and interval-based bounding box,” <i>Computer-Aided Civil and Infrastructure Engineering</i>, vol. 40, no. 15, pp. 2152–2169, 2025.</li>
+  <li>H. Zeng, Y. Du, J.-F. Wang, and F. Li, “Automated void detection in rebar-affected tunnel areas based on spatiotemporal features of GPR signals,” <i>Automation in Construction</i>, vol. 190, Art. no. 107139, 2026.</li>
+  <li>X. Bai, Y. Zhang, P. Feng, G. Chen, J. Liu, Z. Wen, and H. Tian, “Recognition for underground voids in C-scans based on LSTM using ground penetrating radar,” in <i>Proc. IEEE Int. Geosci. Remote Sens. Symp. (IGARSS)</i>, 2022, pp. 3520–3523.</li>
+  <li>L. Bianchini Ciampoli, F. Tosti, N. Economou, and F. Benedetto, “Signal processing of GPR data for road surveys,” <i>Geosciences</i>, vol. 9, no. 2, Art. no. 96, 2019.</li>
+  <li>K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” in <i>Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)</i>, 2016, pp. 770–778.</li>
+  <li>K. Okabe, T. Koshinaka, and K. Shinoda, “Attentive statistics pooling for deep speaker embedding,” in <i>Proc. Interspeech</i>, 2018, pp. 2252–2256.</li>
+  <li>A. Graves and J. Schmidhuber, “Framewise phoneme classification with bidirectional LSTM and other neural network architectures,” <i>Neural Networks</i>, vol. 18, no. 5–6, pp. 602–610, 2005.</li>
+  <li>A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, and I. Polosukhin, “Attention is all you need,” in <i>Advances in Neural Information Processing Systems</i>, vol. 30, 2017, pp. 5998–6008.</li>
+</ol>
 <h2>Related sites</h2>
 <div class="grid">
 <div class="panel"><h3>GPR equipment and inspection software</h3><p>3D GPR survey and visualization system cited in the thesis.</p><a href="https://isung.com/layout/kor/home.php?go=page2.1&amp;mid=210">Isung · 3D GPR System</a></div>
